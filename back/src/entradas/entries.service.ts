@@ -26,4 +26,3 @@ export class EntriesService {
 }
 
 export { EntriesService as EntradasService };
-

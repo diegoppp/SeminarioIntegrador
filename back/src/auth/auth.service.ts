@@ -1,4 +1,12 @@
-import { BadRequestException, ConflictException, Inject, Injectable, NotFoundException, UnauthorizedException } from '@nestjs/common';
+// src/auth/auth.service.ts
+import {
+  BadRequestException,
+  ConflictException,
+  Inject,
+  Injectable,
+  NotFoundException,
+  UnauthorizedException,
+} from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import * as bcrypt from 'bcrypt';
 import { JwtService } from '@nestjs/jwt';
@@ -23,7 +31,8 @@ export class AuthService {
   ) {}
 
   private frontendUrl(path: string): string {
-    const baseUrl = this.cfg.get<string>('FRONTEND_URL') ?? 'http://localhost:3000';
+    const baseUrl =
+      this.cfg.get<string>('FRONTEND_URL') ?? 'http://localhost:3000';
     return `${baseUrl}${path}`;
   }
 
@@ -54,15 +63,14 @@ export class AuthService {
       throw new ConflictException('El DNI ya está registrado');
     }
 
-    //Crear hash de la contraseña
+    // Crear hash de la contraseña
     const rounds = Number(this.cfg.get<string>('BCRYPT_COST') ?? '12');
     const passwordHash = await bcrypt.hash(dto.password, rounds);
-    const countUsers = await this.usersRepo
-      .findAll()
-      .then((users) => users.length);
-    
-    //Creacion de rol como admin(solo en desarrollo)
+
+    // Contar usuarios existentes: el primero será ADMIN, los siguientes CLIENTE
+    const countUsers = await this.usersRepo.count();
     const rol = countUsers === 0 ? UserRole.ADMIN : UserRole.CLIENTE;
+    
     const tokenVerificacionEmail = randomUUID();
 
     const entity = await this.usersRepo.create({
@@ -85,7 +93,8 @@ export class AuthService {
       `/verify-email?token=${tokenVerificacionEmail}`,
     );
 
-    const fromEmail = this.cfg.get<string>('RESEND_FROM_EMAIL') || 'onboarding@resend.dev';
+    const fromEmail =
+      this.cfg.get<string>('RESEND_FROM_EMAIL') || 'onboarding@resend.dev';
 
     await resend.emails.send({
       from: fromEmail,
@@ -164,9 +173,7 @@ export class AuthService {
     user.tokenVerificacionEmail = newToken;
     await this.usersRepo.save(user);
 
-    const verificationUrl = this.frontendUrl(
-      `/verify-email?token=${newToken}`,
-    );
+    const verificationUrl = this.frontendUrl(`/verify-email?token=${newToken}`);
     const resend = new Resend(this.cfg.getOrThrow<string>('RESEND_API_KEY'));
     const fromEmail =
       this.cfg.get<string>('RESEND_FROM_EMAIL') || 'onboarding@resend.dev';
@@ -190,7 +197,7 @@ export class AuthService {
 
       user.tokenRecuperacionPassword = token;
       user.tokenRecuperacionExpiracion = expires;
-      await this.usersRepo.save(user) 
+      await this.usersRepo.save(user);
       const resetUrl = this.frontendUrl(`/reset-password?token=${token}`);
       const resend = new Resend(this.cfg.getOrThrow<string>('RESEND_API_KEY'));
       const fromEmail =

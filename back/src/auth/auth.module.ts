@@ -9,7 +9,9 @@ import { RolesGuard } from '../common/guards/roles.guard';
 import { UsersModule } from '../users/users.module';
 
 @Module({
-  imports: [ ConfigModule, JwtModule.registerAsync({
+  imports: [
+    ConfigModule,
+    JwtModule.registerAsync({
       imports: [ConfigModule],
       inject: [ConfigService],
       useFactory: (cfg: ConfigService) => ({

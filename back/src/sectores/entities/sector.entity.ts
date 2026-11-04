@@ -19,7 +19,3 @@ export class SectorEntity {
   @OneToMany(() => EntryEntity, (entrada) => entrada.sector)
   entries!: EntryEntity[];
 }
-
-
-
-

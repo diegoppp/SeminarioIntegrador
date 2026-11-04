@@ -1,4 +1,11 @@
-import { Column, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn, Unique } from 'typeorm';
+import {
+  Column,
+  Entity,
+  JoinColumn,
+  ManyToOne,
+  PrimaryGeneratedColumn,
+  Unique,
+} from 'typeorm';
 import { SectorEntity } from '../../sectores/entities/sector.entity';
 import { EventoEntity } from '../../eventos/entities/evento.entity';
 import { Exclude } from 'class-transformer';
@@ -27,7 +34,3 @@ export class TarifaEntradaEntity {
   @Column({ type: 'decimal', precision: 10, scale: 2 })
   monto!: number;
 }
-
-
-
-

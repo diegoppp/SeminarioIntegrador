@@ -1,4 +1,10 @@
-import { Column, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
+import {
+  Column,
+  Entity,
+  JoinColumn,
+  ManyToOne,
+  PrimaryGeneratedColumn,
+} from 'typeorm';
 import { EventoEntity } from './evento.entity';
 import { EstadoEvento } from '../enums/estado-evento.enum';
 
@@ -37,5 +43,3 @@ export class CambioEstadoEventoEntity {
     return now >= inicio;
   }
 }
-
-

@@ -13,7 +13,7 @@ import { EntryEntity } from '../entradas/entities/entry.entity';
 import { TarifaEntradaEntity } from '../tarifas-entrada/entities/tarifa-entrada.entity';
 import { CambioEstadoEventoEntity } from './entities/cambio-estado-evento.entity';
 import { SectorEntity } from '../sectores/entities/sector.entity';
-import { CambioEstadoEntradaEntity } from '../entradas/entities/cambio-estado-entrada.entity'; 
+import { CambioEstadoEntradaEntity } from '../entradas/entities/cambio-estado-entrada.entity';
 
 @Module({
   controllers: [EventosController],
@@ -26,7 +26,7 @@ import { CambioEstadoEntradaEntity } from '../entradas/entities/cambio-estado-en
       TarifaEntradaEntity,
       CambioEstadoEventoEntity,
       SectorEntity,
-      CambioEstadoEntradaEntity, 
+      CambioEstadoEntradaEntity,
     ]),
   ],
   providers: [

@@ -15,4 +15,3 @@ export class CreateEntryFeeDto {
 }
 
 export { CreateEntryFeeDto as CreateTarifaEntradaDto };
-

@@ -44,12 +44,19 @@ export class EventosService {
   async obtenerDisponibilidad(eventoId: number) {
     const [total, disponibles, reservadas, vendidas] = await Promise.all([
       this.entradaRepo.count({ where: { eventoId } }),
-      this.entradaRepo.count({ where: { eventoId, estado: EstadoEntrada.DISPONIBLE } }),
-      this.entradaRepo.count({ where: { eventoId, estado: EstadoEntrada.RESERVADA } }),
-      this.entradaRepo.count({ where: { eventoId, estado: EstadoEntrada.VENDIDA } }),
+      this.entradaRepo.count({
+        where: { eventoId, estado: EstadoEntrada.DISPONIBLE },
+      }),
+      this.entradaRepo.count({
+        where: { eventoId, estado: EstadoEntrada.RESERVADA },
+      }),
+      this.entradaRepo.count({
+        where: { eventoId, estado: EstadoEntrada.VENDIDA },
+      }),
     ]);
 
-    const porcentajeDisponible = total === 0 ? 0 : Math.round((disponibles / total) * 100);
+    const porcentajeDisponible =
+      total === 0 ? 0 : Math.round((disponibles / total) * 100);
 
     return {
       eventoId,

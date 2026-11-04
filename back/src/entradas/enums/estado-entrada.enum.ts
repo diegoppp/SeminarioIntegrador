@@ -5,4 +5,3 @@ export enum EstadoEntrada {
   ANULADA = 'ANULADA',
   USADA = 'USADA',
 }
-

@@ -1,4 +1,10 @@
-import { Column, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
+import {
+  Column,
+  Entity,
+  JoinColumn,
+  ManyToOne,
+  PrimaryGeneratedColumn,
+} from 'typeorm';
 import { EntryEntity } from './entry.entity';
 import { EstadoEntrada } from '../enums/estado-entrada.enum';
 import { Exclude } from 'class-transformer';
@@ -39,6 +45,3 @@ export class CambioEstadoEntradaEntity {
     return now >= inicio;
   }
 }
-
-
-

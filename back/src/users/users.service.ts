@@ -11,6 +11,7 @@ import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
 import { USERS_REPOSITORY } from './repositories/users.repository';
 import type { UsersRepository } from './repositories/users.repository';
+import { UserRole } from './enums/rol.enum';
 
 @Injectable()
 export class UsersService {
@@ -44,6 +45,12 @@ export class UsersService {
     if (userWithDni) {
       throw new ConflictException('El DNI ya se encuentra registrado');
     }
+    // Se consulta cantidad de usuarios
+    const totalUsuarios = await this.usersRepository.count();
+
+    // Si hay 0 usuarios es admin, sino es Cliente
+    const rolDefinitivo =
+      totalUsuarios === 0 ? UserRole.ADMIN : rol || UserRole.CLIENTE;
 
     const creadoEn = new Date();
 
@@ -55,6 +62,7 @@ export class UsersService {
         dni,
         passwordHash,
         creadoEn,
+        rol: rolDefinitivo,
         ...(fechaNacimiento
           ? { fechaNacimiento: new Date(fechaNacimiento) }
           : {}),

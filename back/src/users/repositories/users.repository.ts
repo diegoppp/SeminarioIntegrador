@@ -13,4 +13,6 @@ export interface UsersRepository {
   create(data: Partial<UserEntity>): Promise<UserEntity>;
   save(user: UserEntity): Promise<UserEntity>;
   remove(user: UserEntity): Promise<UserEntity>;
+
+  count(): Promise<number>;
 }

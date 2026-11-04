@@ -42,4 +42,3 @@ export class EntriesController {
 }
 
 export { EntriesController as EntradasController };
-

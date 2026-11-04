@@ -9,4 +9,3 @@ import { EntriesController } from './entries.controller';
 export class EntriesModule {}
 
 export { EntriesModule as EntradasModule };
-

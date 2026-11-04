@@ -23,7 +23,7 @@ export class Cobro {
 
   @Column({ type: 'decimal', precision: 10, scale: 2 })
   monto!: number;
-  
+
   @Column({ type: 'enum', enum: EstadoCobro, default: EstadoCobro.PENDIENTE })
   estadoCobro!: EstadoCobro;
 

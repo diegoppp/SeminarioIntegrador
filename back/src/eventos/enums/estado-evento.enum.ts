@@ -4,4 +4,3 @@ export enum EstadoEvento {
   CANCELADO = 'CANCELADO',
   FINALIZADO = 'FINALIZADO',
 }
-

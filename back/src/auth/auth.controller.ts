@@ -16,7 +16,7 @@ export class AuthController {
   getMe(@Request() req) {
     return this.authService.getMe(req.user.id);
   }
-  
+
   @Post('register')
   async register(@Body() dto: RegisterDto) {
     return this.authService.register(dto);

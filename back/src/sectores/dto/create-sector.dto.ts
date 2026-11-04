@@ -11,5 +11,3 @@ export class CreateSectorDto {
 }
 
 export { CreateSectorDto as CreateSectorsDto };
-
-

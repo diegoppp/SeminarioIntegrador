@@ -54,4 +54,3 @@ export class EventoEntity {
   @Column({ type: 'varchar', length: 500, nullable: true })
   imagenUrl!: string | null;
 }
-

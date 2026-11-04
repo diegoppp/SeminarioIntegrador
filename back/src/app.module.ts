@@ -12,6 +12,7 @@ import { PagosModule } from './pagos/pagos.module';
 import { EntriesModule } from './entradas/entries.module';
 import { MetricasModule } from './metricas/metricas.module';
 import { VentasModule } from './venta/venta.module';
+import { SolicitudesModule } from './solicitudes/solicitudes.module';
 
 @Module({
   imports: [
@@ -47,6 +48,7 @@ import { VentasModule } from './venta/venta.module';
     EntriesModule,
     MetricasModule,
     VentasModule,
+    SolicitudesModule,
   ],
   controllers: [AppController],
   providers: [AppService],

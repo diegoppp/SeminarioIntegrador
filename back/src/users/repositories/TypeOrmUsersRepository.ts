@@ -68,4 +68,8 @@ export class TypeOrmUsersRepository implements UsersRepository {
   remove(user: UserEntity): Promise<UserEntity> {
     return this.userRepository.remove(user);
   }
+
+  async count(): Promise<number> {
+    return await this.userRepository.count();
+  }
 }

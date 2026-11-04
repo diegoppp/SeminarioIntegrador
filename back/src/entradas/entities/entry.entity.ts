@@ -1,4 +1,11 @@
-import { Column, Entity, JoinColumn, ManyToOne, OneToMany, PrimaryGeneratedColumn } from 'typeorm';
+import {
+  Column,
+  Entity,
+  JoinColumn,
+  ManyToOne,
+  OneToMany,
+  PrimaryGeneratedColumn,
+} from 'typeorm';
 import { EventoEntity } from '../../eventos/entities/evento.entity';
 import { SectorEntity } from '../../sectores/entities/sector.entity';
 import { TarifaEntradaEntity } from '../../tarifas-entrada/entities/tarifa-entrada.entity';
@@ -51,4 +58,3 @@ export class EntryEntity {
   @OneToMany(() => CambioEstadoEntradaEntity, (cambio) => cambio.entrada)
   cambiosEstado!: CambioEstadoEntradaEntity[];
 }
-

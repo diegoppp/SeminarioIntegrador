@@ -15,4 +15,3 @@ export class CreateEntryDto {
 }
 
 export { CreateEntryDto as CreateEntradaDto };
-
