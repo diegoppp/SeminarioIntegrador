@@ -4,7 +4,6 @@ import { Evento } from './useEvent'
 export function useEventCatalog(events: Evento[]) {
   const [query, setQuery] = useState('')
   const [tipoEvento, setTipoEvento] = useState('Todos')
-  const [favorites, setFavorites] = useState<number[]>([])
 
   const filtered = useMemo(
     () =>
@@ -32,20 +31,21 @@ export function useEventCatalog(events: Evento[]) {
     [events, query, tipoEvento],
   )
 
-  const toggleFavorite = (id: number) =>
-    setFavorites((prev) =>
-      prev.includes(id)
-        ? prev.filter((x) => x !== id)
-        : [...prev, id],
-    )
+  const availableTipos = useMemo(() => {
+    const set = new Set<string>()
+    events.forEach((evento) => {
+      const nombre = evento.tipoEvento?.nombre || evento.tipoEventoNombre
+      if (nombre) set.add(nombre)
+    })
+    return ['Todos', ...Array.from(set).sort()]
+  }, [events])
 
   return {
     query,
     setQuery,
     tipoEvento,
     setTipoEvento,
-    favorites,
-    toggleFavorite,
     filtered,
+    availableTipos,
   }
 }

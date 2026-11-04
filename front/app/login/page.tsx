@@ -4,10 +4,10 @@ import Link from 'next/link'
 import { ArrowRight, Lock, Mail, Ticket } from 'lucide-react'
 import { useLogin } from '@/hooks/useLogin'
 import InputField from '@/components/InputField'
-import PasswordVisibilityToggle from '@/components/PasswordVisibilityToggle'
-import AuthShell from '@/components/AuthShell'
-import Eyebrow from '@/components/Eyebrow'
-import PrimaryAction from '@/components/PrimaryAction'
+import PasswordVisibilityToggle from '@/components/ui/PasswordVisibilityToggle'
+import AuthShell from '@/components/ui/AuthShell'
+import Eyebrow from '@/components/ui/Eyebrow'
+import PrimaryAction from '@/components/ui/PrimaryAction'
 
 export default function LoginPage() {
   const { email, setEmail, password, setPassword, showPassword, toggleShowPassword, error, loading, handleSubmit } = useLogin()

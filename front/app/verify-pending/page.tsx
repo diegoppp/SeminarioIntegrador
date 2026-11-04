@@ -7,8 +7,8 @@ import { toast } from 'sonner'
 import { MailCheck, RefreshCw, Ticket } from 'lucide-react'
 import { apiFetch, apiErrorMessage } from '@/lib/api'
 import { getSession } from '@/lib/auth'
-import AuthShell from '@/components/AuthShell'
-import PrimaryAction from '@/components/PrimaryAction'
+import AuthShell from '@/components/ui/AuthShell'
+import PrimaryAction from '@/components/ui/PrimaryAction'
 
 export default function VerifyPendingPage() {
   const router = useRouter()

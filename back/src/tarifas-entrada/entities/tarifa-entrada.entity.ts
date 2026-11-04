@@ -5,7 +5,7 @@ import { Exclude } from 'class-transformer';
 
 @Entity('tarifas_entrada')
 @Unique(['eventoId', 'sectorId'])
-export class EntryFeeEntity {
+export class TarifaEntradaEntity {
   @PrimaryGeneratedColumn()
   id!: number;
 
@@ -28,7 +28,6 @@ export class EntryFeeEntity {
   monto!: number;
 }
 
-export { EntryFeeEntity as TarifaEntradaEntity };
-export { EntryFeeEntity as EntryFeesEntity };
+
 
 

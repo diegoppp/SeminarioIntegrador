@@ -39,4 +39,9 @@ export class EventosController {
   remove(@Param('id') id: string) {
     return this.eventosService.remove(+id);
   }
+
+  @Get(':id/disponibilidad')
+  obtenerDisponibilidad(@Param('id') id: string) {
+    return this.eventosService.obtenerDisponibilidad(+id);
+  }
 }

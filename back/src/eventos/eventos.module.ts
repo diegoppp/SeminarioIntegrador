@@ -10,7 +10,7 @@ import { UbicacionEventoEntity } from '../ubicacion-evento/entities/ubicacion-ev
 
 // Entidades de relaciones
 import { EntryEntity } from '../entradas/entities/entry.entity';
-import { EntryFeeEntity } from '../tarifas-entrada/entities/entry-fee.entity';
+import { TarifaEntradaEntity } from '../tarifas-entrada/entities/tarifa-entrada.entity';
 import { CambioEstadoEventoEntity } from './entities/cambio-estado-evento.entity';
 import { SectorEntity } from '../sectores/entities/sector.entity';
 import { CambioEstadoEntradaEntity } from '../entradas/entities/cambio-estado-entrada.entity'; 
@@ -23,7 +23,7 @@ import { CambioEstadoEntradaEntity } from '../entradas/entities/cambio-estado-en
       TipoEventoEntity,
       UbicacionEventoEntity,
       EntryEntity,
-      EntryFeeEntity,
+      TarifaEntradaEntity,
       CambioEstadoEventoEntity,
       SectorEntity,
       CambioEstadoEntradaEntity, 

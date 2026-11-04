@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import BrandLogo from '@/components/BrandLogo'
+import BrandLogo from '@/components/ui/BrandLogo'
 
 interface AuthShellProps {
   brandIcon: ReactNode

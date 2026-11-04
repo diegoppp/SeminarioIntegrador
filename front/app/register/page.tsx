@@ -4,10 +4,10 @@ import Link from 'next/link'
 import { ArrowRight, CalendarDays, CreditCard, Lock, Mail, MapPin, Phone, Ticket, User } from 'lucide-react'
 import { useRegister } from '@/hooks/useRegister'
 import InputField from '@/components/InputField'
-import PasswordVisibilityToggle from '@/components/PasswordVisibilityToggle'
-import AuthShell from '@/components/AuthShell'
-import Eyebrow from '@/components/Eyebrow'
-import PrimaryAction from '@/components/PrimaryAction'
+import PasswordVisibilityToggle from '@/components/ui/PasswordVisibilityToggle'
+import AuthShell from '@/components/ui/AuthShell'
+import Eyebrow from '@/components/ui/Eyebrow'
+import PrimaryAction from '@/components/ui/PrimaryAction'
 
 export default function RegisterPage() {
   const {

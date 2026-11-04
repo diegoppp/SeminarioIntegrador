@@ -9,7 +9,7 @@ import {
 import { TipoEventoEntity } from '../../tipo-evento/tipo-evento.entity';
 import { UbicacionEventoEntity } from '../../ubicacion-evento/entities/ubicacion-evento.entity';
 import { EntryEntity } from '../../entradas/entities/entry.entity';
-import { EntryFeeEntity } from '../../tarifas-entrada/entities/entry-fee.entity';
+import { TarifaEntradaEntity } from '../../tarifas-entrada/entities/tarifa-entrada.entity';
 import { CambioEstadoEventoEntity } from './cambio-estado-evento.entity';
 
 @Entity('eventos')
@@ -45,8 +45,8 @@ export class EventoEntity {
   @OneToMany(() => EntryEntity, (entrada) => entrada.evento)
   entries!: EntryEntity[];
 
-  @OneToMany(() => EntryFeeEntity, (tarifa) => tarifa.evento)
-  entryFees!: EntryFeeEntity[];
+  @OneToMany(() => TarifaEntradaEntity, (tarifa) => tarifa.evento)
+  entryFees!: TarifaEntradaEntity[];
 
   @OneToMany(() => CambioEstadoEventoEntity, (cambio) => cambio.evento)
   cambiosEstado!: CambioEstadoEventoEntity[];
@@ -55,5 +55,3 @@ export class EventoEntity {
   imagenUrl!: string | null;
 }
 
-export { CambioEstadoEventoEntity };
-export { CambioEstadoEvento } from './cambio-estado-evento.entity';

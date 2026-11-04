@@ -40,7 +40,5 @@ export class CambioEstadoEntradaEntity {
   }
 }
 
-export { CambioEstadoEntradaEntity as CambioEstadoEntrada };
-export { EstadoEntrada };
 
 

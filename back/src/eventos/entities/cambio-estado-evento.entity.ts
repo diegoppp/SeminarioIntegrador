@@ -38,7 +38,4 @@ export class CambioEstadoEventoEntity {
   }
 }
 
-export { CambioEstadoEventoEntity as CambioEstadoEvento };
-export { EstadoEvento };
-
 

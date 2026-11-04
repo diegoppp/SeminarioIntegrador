@@ -1,7 +1,7 @@
 import { Column, Entity, JoinColumn, ManyToOne, OneToMany, PrimaryGeneratedColumn } from 'typeorm';
 import { EventoEntity } from '../../eventos/entities/evento.entity';
 import { SectorEntity } from '../../sectores/entities/sector.entity';
-import { EntryFeeEntity } from '../../tarifas-entrada/entities/entry-fee.entity';
+import { TarifaEntradaEntity } from '../../tarifas-entrada/entities/tarifa-entrada.entity';
 import { CambioEstadoEntradaEntity } from './cambio-estado-entrada.entity';
 import { EstadoEntrada } from '../enums/estado-entrada.enum';
 import { Exclude } from 'class-transformer';
@@ -44,14 +44,11 @@ export class EntryEntity {
   tarifaEntradaId!: number | null;
 
   // REMOVIDO: { eager: true }
-  @ManyToOne(() => EntryFeeEntity, { nullable: true })
+  @ManyToOne(() => TarifaEntradaEntity, { nullable: true })
   @JoinColumn({ name: 'tarifaEntradaId' })
-  entryFee!: EntryFeeEntity | null;
+  entryFee!: TarifaEntradaEntity | null;
 
   @OneToMany(() => CambioEstadoEntradaEntity, (cambio) => cambio.entrada)
   cambiosEstado!: CambioEstadoEntradaEntity[];
 }
 
-export { EstadoEntrada };
-export { CambioEstadoEntradaEntity };
-export { CambioEstadoEntrada } from './cambio-estado-entrada.entity';

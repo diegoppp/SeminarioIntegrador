@@ -1,5 +1,5 @@
 import { Column, Entity, OneToMany, PrimaryGeneratedColumn } from 'typeorm';
-import { EntryFeeEntity } from '../../tarifas-entrada/entities/entry-fee.entity';
+import { TarifaEntradaEntity } from '../../tarifas-entrada/entities/tarifa-entrada.entity';
 import { EntryEntity } from '../../entradas/entities/entry.entity';
 
 @Entity('sectores')
@@ -13,13 +13,13 @@ export class SectorEntity {
   @Column()
   capacidad!: number;
 
-  @OneToMany(() => EntryFeeEntity, (tarifa) => tarifa.sector)
-  entryFees!: EntryFeeEntity[];
+  @OneToMany(() => TarifaEntradaEntity, (tarifa) => tarifa.sector)
+  entryFees!: TarifaEntradaEntity[];
 
   @OneToMany(() => EntryEntity, (entrada) => entrada.sector)
   entries!: EntryEntity[];
 }
 
-export { SectorEntity as SectorsEntity };
+
 
 
