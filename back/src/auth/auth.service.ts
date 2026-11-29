@@ -20,12 +20,14 @@ import { randomUUID } from 'crypto';
 import { Resend } from 'resend';
 import { USERS_REPOSITORY } from '../users/repositories/users.repository';
 import type { UsersRepository } from '../users/repositories/users.repository';
+import { UsersService } from '../users/users.service';
 
 @Injectable()
 export class AuthService {
   constructor(
     @Inject(USERS_REPOSITORY)
     private readonly usersRepo: UsersRepository,
+    private readonly usersService: UsersService,
     private readonly cfg: ConfigService,
     private readonly jwtService: JwtService,
   ) {}
@@ -51,42 +53,20 @@ export class AuthService {
   }
 
   async register(dto: RegisterDto) {
-    const email = dto.email.trim().toLowerCase();
-
-    const existing = await this.usersRepo.findByEmail(email);
-    if (existing) {
-      throw new ConflictException('El email ya está registrado');
-    }
-
-    const existingDni = await this.usersRepo.findByDni(dto.dni);
-    if (existingDni) {
-      throw new ConflictException('El DNI ya está registrado');
-    }
-
-    // Crear hash de la contraseña
-    const rounds = Number(this.cfg.get<string>('BCRYPT_COST') ?? '12');
-    const passwordHash = await bcrypt.hash(dto.password, rounds);
-
-    // Contar usuarios existentes: el primero será ADMIN, los siguientes CLIENTE
-    const countUsers = await this.usersRepo.count();
-    const rol = countUsers === 0 ? UserRole.ADMIN : UserRole.CLIENTE;
-    
-    const tokenVerificacionEmail = randomUUID();
-
-    const entity = await this.usersRepo.create({
-      email,
-      nombre: dto.nombre,
+    const entity = await this.usersService.create({
+      nombre: dto.nombre ?? '',
       apellido: dto.apellido,
       dni: dto.dni,
-      passwordHash,
-      rol,
-      tokenVerificacionEmail,
-      ...(dto.fechaNacimiento
-        ? { fechaNacimiento: new Date(dto.fechaNacimiento) }
-        : {}),
-      ...(dto.provincia ? { provincia: dto.provincia } : {}),
-      ...(dto.telefono ? { telefono: dto.telefono } : {}),
+      email: dto.email,
+      password: dto.password,
+      fechaNacimiento: dto.fechaNacimiento,
+      provincia: dto.provincia,
+      telefono: dto.telefono,
     });
+
+    const tokenVerificacionEmail = randomUUID();
+    entity.tokenVerificacionEmail = tokenVerificacionEmail;
+    await this.usersRepo.save(entity);
 
     const resend = new Resend(this.cfg.getOrThrow<string>('RESEND_API_KEY'));
     const verificationUrl = this.frontendUrl(

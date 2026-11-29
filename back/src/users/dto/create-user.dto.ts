@@ -40,8 +40,10 @@ export class CreateUserDto {
   @IsNotEmpty({ message: 'El email es obligatorio' })
   email!: string;
 
+  @IsString({ message: 'La contraseña debe ser un texto' })
+  @MinLength(8, { message: 'La contraseña debe tener al menos 8 caracteres' })
   @IsNotEmpty({ message: 'La contraseña es obligatoria' })
-  passwordHash!: string;
+  password!: string;
 
   @IsString({ message: 'El teléfono debe ser un texto' })
   @IsOptional()

@@ -20,62 +20,41 @@ export class UsersService {
     private readonly usersRepository: UsersRepository,
   ) {}
 
-  // 1. Crear usuario
   async create(createUserDto: CreateUserDto): Promise<UserEntity> {
-    const {
-      email,
-      dni,
-      nombre,
-      apellido,
-      fechaNacimiento,
-      provincia,
-      telefono,
-      rol,
-      passwordHash,
-    } = createUserDto;
+    const email = createUserDto.email.trim().toLowerCase();
 
-    // Verificar si el email ya existe
     const userWithEmail = await this.usersRepository.findByEmail(email);
     if (userWithEmail) {
       throw new ConflictException('El correo electrónico ya está registrado');
     }
 
-    // Verificar si el DNI ya existe
-    const userWithDni = await this.usersRepository.findByDni(dni);
+    const userWithDni = await this.usersRepository.findByDni(createUserDto.dni);
     if (userWithDni) {
       throw new ConflictException('El DNI ya se encuentra registrado');
     }
-    // Se consulta cantidad de usuarios
+
     const totalUsuarios = await this.usersRepository.count();
-
-    // Si hay 0 usuarios es admin, sino es Cliente
     const rolDefinitivo =
-      totalUsuarios === 0 ? UserRole.ADMIN : rol || UserRole.CLIENTE;
+      totalUsuarios === 0 ? UserRole.ADMIN : createUserDto.rol || UserRole.CLIENTE;
 
-    const creadoEn = new Date();
+    const rounds = Number(process.env.BCRYPT_COST ?? '12');
+    const passwordHash = await bcrypt.hash(createUserDto.password, rounds);
 
-    try {
-      const savedUser = await this.usersRepository.create({
-        nombre,
-        apellido,
-        email,
-        dni,
-        passwordHash,
-        creadoEn,
-        rol: rolDefinitivo,
-        ...(fechaNacimiento
-          ? { fechaNacimiento: new Date(fechaNacimiento) }
-          : {}),
-        ...(provincia ? { provincia } : {}),
-        ...(telefono ? { telefono } : {}),
-        ...(rol ? { rol } : {}),
-      });
-      return savedUser;
-    } catch {
-      throw new BadRequestException(
-        'Error al registrar el usuario en la base de datos',
-      );
-    }
+    const savedUser = await this.usersRepository.create({
+      nombre: createUserDto.nombre,
+      apellido: createUserDto.apellido,
+      email,
+      dni: createUserDto.dni,
+      passwordHash,
+      rol: rolDefinitivo,
+      ...(createUserDto.fechaNacimiento
+        ? { fechaNacimiento: new Date(createUserDto.fechaNacimiento) }
+        : {}),
+      ...(createUserDto.provincia ? { provincia: createUserDto.provincia } : {}),
+      ...(createUserDto.telefono ? { telefono: createUserDto.telefono } : {}),
+    });
+
+    return savedUser;
   }
 
   // 2. Obtener todos los usuarios
@@ -97,21 +76,51 @@ export class UsersService {
     return await this.usersRepository.findByEmailWithPassword(email);
   }
 
-  // 5. Actualizar usuario (maneja la encriptación si viene una nueva contraseña)
   async update(id: string, updateUserDto: UpdateUserDto): Promise<UserEntity> {
     const user = await this.findOne(id);
-    const { passwordHash, fechaNacimiento, ...restData } = updateUserDto;
+    const { password, fechaNacimiento, email, dni, ...restData } = updateUserDto;
 
-    // Convertir la fecha de nacimiento si viene en formato string
+    if (email && email.trim().toLowerCase() !== user.email) {
+      const normalizedEmail = email.trim().toLowerCase();
+      const existing = await this.usersRepository.findByEmail(normalizedEmail);
+      if (existing && existing.id !== id) {
+        throw new ConflictException('El correo electrónico ya está registrado');
+      }
+      user.email = normalizedEmail;
+    }
+
+    if (dni && dni !== user.dni) {
+      const existingDni = await this.usersRepository.findByDni(dni);
+      if (existingDni && existingDni.id !== id) {
+        throw new ConflictException('El DNI ya se encuentra registrado');
+      }
+      user.dni = dni;
+    }
+
     if (fechaNacimiento) {
       user.fechaNacimiento = new Date(fechaNacimiento);
     }
 
-    // Fusionar el resto de los datos actualizados
-    Object.assign(user, restData);
+    if (password) {
+      const rounds = Number(process.env.BCRYPT_COST ?? '12');
+      user.passwordHash = await bcrypt.hash(password, rounds);
+    }
 
-    const updatedUser = await this.usersRepository.save(user);
-    return updatedUser;
+    const allowed: (keyof UserEntity)[] = [
+      'nombre',
+      'apellido',
+      'provincia',
+      'telefono',
+      'rol',
+    ];
+    for (const key of allowed) {
+      const value = (restData as any)[key];
+      if (value !== undefined) {
+        (user as any)[key] = value;
+      }
+    }
+
+    return this.usersRepository.save(user);
   }
 
   // 6. Eliminar usuario
