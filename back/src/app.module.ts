@@ -13,6 +13,9 @@ import { EntriesModule } from './entradas/entries.module';
 import { MetricasModule } from './metricas/metricas.module';
 import { VentasModule } from './venta/venta.module';
 import { SolicitudesModule } from './solicitudes/solicitudes.module';
+import { SectoresModule } from './sectores/sectores.module';
+import { TarifasEntradaModule } from './tarifas-entrada/tarifas-entrada.module';
+import { MercadoPagoModule } from './mercadopago/mercado-pago.module';
 
 @Module({
   imports: [
@@ -49,6 +52,9 @@ import { SolicitudesModule } from './solicitudes/solicitudes.module';
     MetricasModule,
     VentasModule,
     SolicitudesModule,
+    SectoresModule,
+    TarifasEntradaModule,
+    MercadoPagoModule,
   ],
   controllers: [AppController],
   providers: [AppService],

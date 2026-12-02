@@ -1,5 +1,5 @@
-import { Cobro } from 'src/pagos/entities/cobro.entity';
-import { UserEntity } from 'src/users/entities/user.entity';
+import { Cobro } from '../../pagos/entities/cobro.entity';
+import { UserEntity } from '../../users/entities/user.entity';
 import {
   Column,
   CreateDateColumn,
@@ -11,6 +11,7 @@ import {
   PrimaryGeneratedColumn,
 } from 'typeorm';
 import { DetalleVenta } from './detalle-venta.entity';
+import { EstadoVenta } from '../enums/estado-venta.enum';
 
 @Entity('ventas')
 export class Venta {
@@ -25,6 +26,16 @@ export class Venta {
 
   @Column({ type: 'decimal', precision: 10, scale: 2, default: 0 })
   total!: number;
+
+  @Column({
+    type: 'enum',
+    enum: EstadoVenta,
+    default: EstadoVenta.PENDIENTE_PAGO,
+  })
+  estado!: EstadoVenta;
+
+  @Column({ type: 'timestamp', nullable: true })
+  fechaExpiracion!: Date | null;
 
   @ManyToOne(() => UserEntity, { eager: true })
   @JoinColumn({ name: 'usuario_id' })

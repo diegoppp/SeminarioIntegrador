@@ -51,10 +51,12 @@ export function getSession() {
   const payload = decodeJwt(token)
   const valid = !!payload && typeof payload.exp === 'number' && payload.exp * 1000 > Date.now()
 
+  const role = payload?.role
   return {
     token,
     payload,
+    role,
     isAuthenticated: valid,
-    isAdmin: valid && payload?.role === 'ADMIN',
+    isAdmin: valid && (role === 'ADMIN' || role === 'SUPERADMIN'),
   }
 }

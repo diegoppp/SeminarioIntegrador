@@ -12,6 +12,7 @@ import { TarifaEntradaEntity } from '../../tarifas-entrada/entities/tarifa-entra
 import { CambioEstadoEntradaEntity } from './cambio-estado-entrada.entity';
 import { EstadoEntrada } from '../enums/estado-entrada.enum';
 import { Exclude } from 'class-transformer';
+import { DetalleVenta } from '../../venta/entities/detalle-venta.entity';
 
 @Entity('entradas')
 export class EntryEntity {
@@ -57,4 +58,14 @@ export class EntryEntity {
 
   @OneToMany(() => CambioEstadoEntradaEntity, (cambio) => cambio.entrada)
   cambiosEstado!: CambioEstadoEntradaEntity[];
+
+  @Column({ type: 'uuid', nullable: true })
+  detalleVentaId!: string | null;
+
+  @ManyToOne(() => DetalleVenta, (detalle) => detalle.entradas, {
+    nullable: true,
+  })
+  @JoinColumn({ name: 'detalleVentaId' })
+  @Exclude()
+  detalleVenta!: DetalleVenta | null;
 }

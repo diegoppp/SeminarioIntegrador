@@ -1,17 +1,17 @@
-// src/solicitudes/solicitudes.service.ts
 import {
   Injectable,
   NotFoundException,
   BadRequestException,
+  ConflictException,
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import {
-  SolicitudOrganizadorEntity,
-  EstadoSolicitud,
-} from './entities/solicitude.entity';
+import { SolicitudOrganizadorEntity } from './entities/solicitude.entity';
+import { EstadoSolicitud } from './enums/solicitud.enum';
 import { UserEntity } from '../users/entities/user.entity';
 import { UserRole } from '../users/enums/rol.enum';
+import { CreateSolicitudeDto } from './dto/create-solicitude.dto';
+import { ResolverSolicitudDto } from './dto/resolver-solicitud.dto';
 
 @Injectable()
 export class SolicitudesService {
@@ -22,50 +22,81 @@ export class SolicitudesService {
     private readonly userRepository: Repository<UserEntity>,
   ) {}
 
-  // A. El Usuario común envía la solicitud llenando el formulario
-  async crearSolicitud(
-    usuarioId: string,
-    motivo: string,
-  ): Promise<SolicitudOrganizadorEntity> {
-    const usuario = await this.userRepository.findOne({
-      where: { id: usuarioId },
-    });
+  async crearSolicitud(usuarioId: string, dto: CreateSolicitudeDto) {
+    const usuario = await this.userRepository.findOne({ where: { id: usuarioId } });
     if (!usuario) throw new NotFoundException('Usuario no encontrado');
 
-    if (
-      usuario.rol === UserRole.ORGANIZADOR ||
-      usuario.rol === UserRole.SUPERADMIN
-    ) {
-      throw new BadRequestException(
-        'El usuario ya cuenta con permisos elevados',
-      );
+    if ([UserRole.ADMIN, UserRole.SUPERADMIN].includes(usuario.rol)) {
+      throw new BadRequestException('Los administradores no necesitan solicitar rol');
+    }
+
+    if (usuario.rol === dto.rolSolicitado) {
+      throw new BadRequestException('Ya tenés ese rol asignado');
+    }
+
+    const pendiente = await this.solicitudRepository.findOne({
+      where: { usuario: { id: usuarioId }, estado: EstadoSolicitud.PENDIENTE },
+      relations: { usuario: true },
+    });
+    if (pendiente) {
+      throw new ConflictException('Ya tenés una solicitud pendiente');
     }
 
     const nuevaSolicitud = this.solicitudRepository.create({
       usuario,
-      motivo,
+      rolSolicitado: dto.rolSolicitado,
+      motivo: dto.motivo ?? null,
+      estado: EstadoSolicitud.PENDIENTE,
     });
 
-    return await this.solicitudRepository.save(nuevaSolicitud);
+    return this.sanitize(await this.solicitudRepository.save(nuevaSolicitud));
   }
 
-  // B. El SuperAdmin aprueba la solicitud y actualiza el rol del usuario
-  async aprobarSolicitud(solicitudId: string): Promise<UserEntity> {
+  private sanitize(solicitud: SolicitudOrganizadorEntity) {
+    if (solicitud.usuario) {
+      const { passwordHash, tokenVerificacionEmail, tokenRecuperacionPassword, tokenRecuperacionExpiracion, ...safeUser } = solicitud.usuario as any;
+      (solicitud as any).usuario = safeUser;
+    }
+    return solicitud;
+  }
+
+  async misSolicitudes(usuarioId: string) {
+    const solicitudes = await this.solicitudRepository.find({
+      where: { usuario: { id: usuarioId } },
+      relations: { usuario: true },
+      order: { fechaCreacion: 'DESC' },
+    });
+    return solicitudes.map((s) => this.sanitize(s));
+  }
+
+  async findAll() {
+    const solicitudes = await this.solicitudRepository.find({
+      relations: { usuario: true },
+      order: { fechaCreacion: 'DESC' },
+    });
+    return solicitudes.map((s) => this.sanitize(s));
+  }
+
+  async resolverSolicitud(solicitudId: string, dto: ResolverSolicitudDto) {
     const solicitud = await this.solicitudRepository.findOne({
       where: { id: solicitudId },
       relations: { usuario: true },
     });
 
     if (!solicitud) throw new NotFoundException('Solicitud no encontrada');
+    if (solicitud.estado !== EstadoSolicitud.PENDIENTE) {
+      throw new BadRequestException('La solicitud ya fue resuelta');
+    }
 
-    // 1. Cambiar estado de la solicitud
-    solicitud.estado = EstadoSolicitud.APROBADA;
-    await this.solicitudRepository.save(solicitud);
+    solicitud.estado = dto.estado;
+    solicitud.fechaResolucion = new Date();
+    solicitud.comentarioAdmin = dto.comentarioAdmin ?? null;
 
-    // 2. Asignar el rol ORGANIZADOR al usuario
-    const usuario = solicitud.usuario;
-    usuario.rol = UserRole.ORGANIZADOR;
+    if (dto.estado === EstadoSolicitud.APROBADA) {
+      solicitud.usuario.rol = solicitud.rolSolicitado;
+      await this.userRepository.save(solicitud.usuario);
+    }
 
-    return await this.userRepository.save(usuario);
+    return this.sanitize(await this.solicitudRepository.save(solicitud));
   }
 }

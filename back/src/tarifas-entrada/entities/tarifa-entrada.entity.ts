@@ -19,7 +19,7 @@ export class TarifaEntradaEntity {
   @Column()
   eventoId!: number;
 
-  @ManyToOne(() => EventoEntity, (evento) => evento.entryFees)
+  @ManyToOne(() => EventoEntity, (evento) => evento.tarifasEntrada)
   @JoinColumn({ name: 'eventoId' })
   @Exclude()
   evento!: EventoEntity;

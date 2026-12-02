@@ -14,10 +14,12 @@ import { TarifaEntradaEntity } from '../tarifas-entrada/entities/tarifa-entrada.
 import { CambioEstadoEventoEntity } from './entities/cambio-estado-evento.entity';
 import { SectorEntity } from '../sectores/entities/sector.entity';
 import { CambioEstadoEntradaEntity } from '../entradas/entities/cambio-estado-entrada.entity';
+import { AuthModule } from '../auth/auth.module';
 
 @Module({
   controllers: [EventosController],
   imports: [
+    AuthModule,
     TypeOrmModule.forFeature([
       EventoEntity,
       TipoEventoEntity,

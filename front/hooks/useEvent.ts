@@ -24,6 +24,7 @@ export interface TarifaEntrada {
   eventoId: number
   sectorId: number
   monto: number | string
+  disponibles?: number
   sector?: Sector
   evento?: Evento
 }

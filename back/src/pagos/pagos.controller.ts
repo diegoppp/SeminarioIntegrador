@@ -1,21 +1,51 @@
-import { Controller, Post, Body, Param, ParseUUIDPipe } from '@nestjs/common';
-import { PagosService } from './pagos.service';
-import { CreateVentaDto } from '../venta/dto/create-venta.dto';
+import {
+  Controller,
+  Param,
+  ParseUUIDPipe,
+  Post,
+  Req,
+  UseGuards,
+} from '@nestjs/common';
+import type { Request } from 'express';
+
+import { CheckoutService } from '../venta/checkout.service';
+import { JwtAuthGuard } from '../common/guards/jwt-auth.guard';
+import { RolesGuard } from '../common/guards/roles.guard';
+import { UserRole } from '../users/enums/rol.enum';
+
+type UsuarioAutenticado = { user: { id: string; role: UserRole } };
 
 @Controller('pagos')
+@UseGuards(JwtAuthGuard, RolesGuard)
 export class PagosController {
-  constructor(private readonly pagosService: PagosService) {}
+  constructor(private readonly checkoutService: CheckoutService) {}
 
-  @Post('venta')
-  crearVenta(@Body() createVentaDto: CreateVentaDto) {
-    return this.pagosService.crearVenta(createVentaDto);
+  /** Crea una order de Checkout Pro y devuelve la URL de Mercado Pago. */
+  @Post('mercadopago/iniciar/:ventaId')
+  iniciarPago(
+    @Param('ventaId', ParseUUIDPipe) ventaId: string,
+    @Req() req: Request & UsuarioAutenticado,
+  ) {
+    return this.checkoutService.iniciarPago(
+      ventaId,
+      req.user.id,
+      req.user.role,
+    );
   }
 
-  @Post('confirmar/:ventaId')
-  confirmarCobro(
+  /**
+   * Fallback manual: consulta la order en Mercado Pago si el webhook no llegó.
+   * El webhook sigue siendo la fuente principal de confirmación.
+   */
+  @Post('mercadopago/sincronizar/:ventaId')
+  sincronizar(
     @Param('ventaId', ParseUUIDPipe) ventaId: string,
-    @Body('idTransaccion') idTransaccion: string,
+    @Req() req: Request & UsuarioAutenticado,
   ) {
-    return this.pagosService.confirmarCobro(ventaId, idTransaccion);
+    return this.checkoutService.sincronizarPago(
+      ventaId,
+      req.user.id,
+      req.user.role,
+    );
   }
 }

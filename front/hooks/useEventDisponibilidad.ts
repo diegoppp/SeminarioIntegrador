@@ -1,8 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-
-const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000'
+import { apiFetch } from '@/lib/api'
 
 interface Disponibilidad {
   eventoId: number
@@ -23,7 +22,7 @@ export function useEventDisponibilidad(eventoId: number | undefined) {
 
     setLoading(true)
     setError(null)
-    fetch(`${API}/eventos/${eventoId}/disponibilidad`)
+    apiFetch(`/eventos/${eventoId}/disponibilidad`)
       .then((res) => {
         if (!res.ok) throw new Error('Error al obtener disponibilidad')
         return res.json()

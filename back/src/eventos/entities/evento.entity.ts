@@ -11,17 +11,37 @@ import { UbicacionEventoEntity } from '../../ubicacion-evento/entities/ubicacion
 import { EntryEntity } from '../../entradas/entities/entry.entity';
 import { TarifaEntradaEntity } from '../../tarifas-entrada/entities/tarifa-entrada.entity';
 import { CambioEstadoEventoEntity } from './cambio-estado-evento.entity';
+import { EstadoEvento } from '../enums/estado-evento.enum';
+import { UserEntity } from '../../users/entities/user.entity';
 
 @Entity('eventos')
 export class EventoEntity {
   @PrimaryGeneratedColumn()
   id!: number;
 
+  /**
+   * Organizador dueño del evento. Se usa para permisos y administración; la
+   * cuenta que cobra es la cuenta única configurada para la demo.
+   */
+  @Column({ name: 'organizador_id', type: 'uuid', nullable: true })
+  organizadorId!: string | null;
+
+  @ManyToOne(() => UserEntity, { nullable: true, onDelete: 'SET NULL' })
+  @JoinColumn({ name: 'organizador_id' })
+  organizador?: UserEntity | null;
+
   @Column()
   nombre!: string;
 
   @Column()
   descripcion!: string;
+
+  @Column({
+    type: 'enum',
+    enum: EstadoEvento,
+    default: EstadoEvento.ACTIVO,
+  })
+  estadoEvento!: EstadoEvento;
 
   @Column()
   fechaHoraInicio!: Date;
@@ -46,7 +66,7 @@ export class EventoEntity {
   entries!: EntryEntity[];
 
   @OneToMany(() => TarifaEntradaEntity, (tarifa) => tarifa.evento)
-  entryFees!: TarifaEntradaEntity[];
+  tarifasEntrada!: TarifaEntradaEntity[];
 
   @OneToMany(() => CambioEstadoEventoEntity, (cambio) => cambio.evento)
   cambiosEstado!: CambioEstadoEventoEntity[];

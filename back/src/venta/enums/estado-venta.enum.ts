@@ -1,0 +1,5 @@
+export enum EstadoVenta {
+  PENDIENTE_PAGO = 'PENDIENTE_PAGO',
+  PAGADA = 'PAGADA',
+  CANCELADA = 'CANCELADA',
+}

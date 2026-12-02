@@ -31,6 +31,41 @@
 $ npm install
 ```
 
+## Mercado Pago (Checkout Pro con Orders API)
+
+La demo usa **una única cuenta de Mercado Pago**. El backend toma el
+`MP_ACCESS_TOKEN` de esa cuenta y crea una **order** de Checkout Pro por cada venta.
+Todos los pagos se acreditan en esa misma cuenta; los organizadores no conectan
+cuentas propias y no hay pagos simulados.
+
+Variables necesarias en `back/.env` (ver `.env.example`):
+
+```env
+MP_ACCESS_TOKEN=
+MP_WEBHOOK_SECRET=
+MP_CURRENCY=ARS
+BACKEND_PUBLIC_URL=http://localhost:4200
+FRONTEND_URL=http://localhost:3000
+```
+
+Para desarrollo, `BACKEND_PUBLIC_URL` y `FRONTEND_URL` deben apuntar a una URL
+HTTPS pública (por ejemplo, un túnel de ngrok o Cloudflare) porque Mercado Pago no
+puede llamar a `localhost`. Usá credenciales de prueba (`TEST-...`) para el Access
+Token mientras hacés pruebas. Para cobrar de verdad, reemplazalo por el Access
+Token de producción de la cuenta única.
+
+En el panel de la aplicación, configurá el webhook con el evento **Order / Orders
+API** (no `payment`) y esta URL:
+
+```text
+https://TU-TUNEL/pagos/mercadopago/webhook
+```
+
+Si el webhook no llega, se puede reconciliar una venta manualmente con
+`POST /pagos/mercadopago/sincronizar/:ventaId`, que consulta la order guardada.
+La confirmación normal es automática por webhook. La firma `x-signature` se valida
+con `MP_WEBHOOK_SECRET` usando el ID de la order en minúsculas.
+
 ## Compile and run the project
 
 ```bash

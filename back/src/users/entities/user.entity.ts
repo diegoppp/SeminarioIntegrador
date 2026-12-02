@@ -5,6 +5,7 @@ import {
   CreateDateColumn,
   UpdateDateColumn,
 } from 'typeorm';
+import { Exclude } from 'class-transformer';
 import { UserRole } from '../enums/rol.enum';
 
 @Entity('usuarios')
@@ -39,18 +40,22 @@ export class UserEntity {
   @Column({ type: 'boolean', default: false })
   emailVerificado!: boolean;
 
+  @Exclude()
   @Column({ type: 'varchar', nullable: true })
   tokenVerificacionEmail: string | null = null;
 
+  @Exclude()
   @Column({ type: 'varchar', nullable: true })
   tokenRecuperacionPassword: string | null = null;
 
+  @Exclude()
   @Column({ type: 'timestamp', nullable: true })
   tokenRecuperacionExpiracion: Date | null = null;
 
   @CreateDateColumn({ type: 'timestamp' })
   creadoEn!: Date;
 
+  @Exclude()
   @Column({ type: 'varchar', select: false, length: 255 })
   passwordHash!: string;
 }

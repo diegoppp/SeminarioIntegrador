@@ -7,20 +7,20 @@ import {
   CreateDateColumn,
 } from 'typeorm';
 import { UserEntity } from '../../users/entities/user.entity';
-
-export enum EstadoSolicitud {
-  PENDIENTE = 'PENDIENTE',
-  APROBADA = 'APROBADA',
-  RECHAZADA = 'RECHAZADA',
-}
+import { UserRole } from '../../users/enums/rol.enum';
+import { EstadoSolicitud } from '../enums/solicitud.enum';
 
 @Entity('solicitudes_organizador')
 export class SolicitudOrganizadorEntity {
   @PrimaryGeneratedColumn('uuid')
   id!: string;
 
-  @Column({ type: 'text' })
-  motivo!: string;
+  @Column({ type: 'text', nullable: true })
+  motivo!: string | null;
+
+  @Column({ type: 'enum', enum: UserRole, default: UserRole.ORGANIZADOR })
+  rolSolicitado!: UserRole;
+
   @Column({
     type: 'enum',
     enum: EstadoSolicitud,
@@ -30,6 +30,12 @@ export class SolicitudOrganizadorEntity {
 
   @CreateDateColumn()
   fechaCreacion!: Date;
+
+  @Column({ type: 'timestamp', nullable: true })
+  fechaResolucion!: Date | null;
+
+  @Column({ type: 'text', nullable: true })
+  comentarioAdmin!: string | null;
 
   @ManyToOne(() => UserEntity, { eager: true, onDelete: 'CASCADE' })
   @JoinColumn({ name: 'usuario_id' })

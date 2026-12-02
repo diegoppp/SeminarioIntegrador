@@ -1,10 +1,12 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import { CreateEventoDto } from '../dto/create-evento.dto';
 import { UpdateEventoDto } from '../dto/update-evento.dto';
 import { EventoEntity } from '../entities/evento.entity';
-import type { EventosRepository } from './eventos.repository';
+import type {
+  CreateEventoData,
+  EventosRepository,
+} from './eventos.repository';
 
 @Injectable()
 export class TypeOrmEventosRepository implements EventosRepository {
@@ -14,19 +16,35 @@ export class TypeOrmEventosRepository implements EventosRepository {
   ) {}
 
   async findAll(): Promise<EventoEntity[]> {
-    return await this.eventoRepository.find();
+    return await this.eventoRepository.find({
+      relations: {
+        ubicacionEvento: true,
+        tipoEvento: true,
+        tarifasEntrada: { sector: true },
+      },
+    });
   }
 
   async findOne(id: number): Promise<EventoEntity | null> {
-    const evento = await this.eventoRepository.findOneBy({ id });
-    if (!evento) return null;
-    return evento;
+    const evento = await this.eventoRepository.findOne({
+      where: { id },
+      relations: {
+        ubicacionEvento: true,
+        tipoEvento: true,
+        tarifasEntrada: { sector: true },
+      },
+    });
+    return evento ?? null;
   }
 
-  async create(data: CreateEventoDto): Promise<EventoEntity> {
+  async create(data: CreateEventoData): Promise<EventoEntity> {
     //Parsear las fechas a Date porque vienen en formato json
     const evento = this.eventoRepository.create({
       ...data,
+      organizadorId: data.organizadorId ?? null,
+      organizador: data.organizadorId
+        ? ({ id: data.organizadorId } as EventoEntity['organizador'])
+        : null,
       fechaHoraInicio: new Date(data.fechaHoraInicio),
       fechaHoraFin: new Date(data.fechaHoraFin),
     } as Partial<EventoEntity>);
