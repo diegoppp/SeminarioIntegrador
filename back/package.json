@@ -80,9 +80,10 @@
       "^.+\\.(t|j)s$": "ts-jest"
     },
     "transformIgnorePatterns": [
-      "node_modules/(?!@nestjs/mapped-types)"
+      "node_modules/(?!@nestjs/(config|jwt|mapped-types|passport)/)"
     ],
     "moduleNameMapper": {
+      "^@nestjs/typeorm$": "<rootDir>/../test/mocks/nestjs-typeorm.ts",
       "^src/(.*)$": "<rootDir>/../src/$1"
     },
     "collectCoverageFrom": [

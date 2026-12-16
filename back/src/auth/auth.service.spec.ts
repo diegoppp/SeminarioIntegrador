@@ -3,6 +3,7 @@ import { ConfigService } from '@nestjs/config';
 import { JwtService } from '@nestjs/jwt';
 import { AuthService } from './auth.service';
 import { USERS_REPOSITORY } from '../users/repositories/users.repository';
+import { UsersService } from '../users/users.service';
 
 jest.mock('@nestjs/config', () => ({
   ConfigService: jest
@@ -34,6 +35,7 @@ describe('AuthService', () => {
     const module: TestingModule = await Test.createTestingModule({
       providers: [
         AuthService,
+        { provide: UsersService, useValue: { create: jest.fn() } },
         {
           provide: ConfigService,
           useValue: { get: jest.fn(), getOrThrow: jest.fn() },

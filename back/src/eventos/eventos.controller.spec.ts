@@ -1,7 +1,11 @@
 import { Test, TestingModule } from '@nestjs/testing';
+import { getRepositoryToken } from '@nestjs/typeorm';
 import { EventosController } from './eventos.controller';
 import { EventosService } from './eventos.service';
 import { EVENTOS_REPOSITORY } from './repositories/eventos.repository';
+import { EntryEntity } from '../entradas/entities/entry.entity';
+import { TarifaEntradaEntity } from '../tarifas-entrada/entities/tarifa-entrada.entity';
+import { DetalleVenta } from '../venta/entities/detalle-venta.entity';
 
 describe('EventosController', () => {
   let controller: EventosController;
@@ -20,6 +24,18 @@ describe('EventosController', () => {
       providers: [
         EventosService,
         { provide: EVENTOS_REPOSITORY, useValue: eventosRepositoryMock },
+        {
+          provide: getRepositoryToken(EntryEntity),
+          useValue: { count: jest.fn() },
+        },
+        {
+          provide: getRepositoryToken(TarifaEntradaEntity),
+          useValue: { find: jest.fn() },
+        },
+        {
+          provide: getRepositoryToken(DetalleVenta),
+          useValue: { createQueryBuilder: jest.fn() },
+        },
       ],
     }).compile();
 

@@ -3,14 +3,17 @@
 process.env.TZ = 'UTC';
 
 import { NestFactory, Reflector } from '@nestjs/core';
+import type { NestExpressApplication } from '@nestjs/platform-express';
 import { AppModule } from './app.module';
 import { ValidationPipe, ClassSerializerInterceptor } from '@nestjs/common';
+import { join } from 'node:path';
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
+  const app = await NestFactory.create<NestExpressApplication>(AppModule);
 
   // Habilita CORS
   app.enableCors();
+  app.useStaticAssets(join(process.cwd(), 'uploads'), { prefix: '/uploads/' });
 
   // Activa la transformación/exclusión de propiedades en respuestas JSON
   app.useGlobalInterceptors(new ClassSerializerInterceptor(app.get(Reflector)));

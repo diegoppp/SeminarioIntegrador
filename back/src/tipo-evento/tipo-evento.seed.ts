@@ -1,3 +1,5 @@
+import { Injectable, OnApplicationBootstrap } from '@nestjs/common';
+import { InjectDataSource } from '@nestjs/typeorm';
 import { DataSource } from 'typeorm';
 import { TipoEventoEntity } from './tipo-evento.entity';
 
@@ -18,5 +20,14 @@ export async function seedTipoEvento(dataSource: DataSource) {
     if (!existe) {
       await repo.save(tipo);
     }
+  }
+}
+
+@Injectable()
+export class TipoEventoSeedRunner implements OnApplicationBootstrap {
+  constructor(@InjectDataSource() private readonly dataSource: DataSource) {}
+
+  async onApplicationBootstrap() {
+    await seedTipoEvento(this.dataSource);
   }
 }

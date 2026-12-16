@@ -2,10 +2,10 @@
 
 import Link from 'next/link'
 import { ArrowRight, CalendarDays, CreditCard, Lock, Mail, MapPin, Phone, Ticket, User } from 'lucide-react'
-import { useRegister } from '@/hooks/useRegister'
-import InputField from '@/components/InputField'
+import { useRegister } from '@/features/auth/hooks/useRegister'
+import InputField from '@/components/ui/InputField'
 import PasswordVisibilityToggle from '@/components/ui/PasswordVisibilityToggle'
-import AuthShell from '@/components/ui/AuthShell'
+import AuthShell from '@/features/auth/components/AuthShell'
 import Eyebrow from '@/components/ui/Eyebrow'
 import PrimaryAction from '@/components/ui/PrimaryAction'
 

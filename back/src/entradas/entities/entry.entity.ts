@@ -30,7 +30,7 @@ export class EntryEntity {
     enum: EstadoEntrada,
     default: EstadoEntrada.DISPONIBLE,
   })
-  estado!: EstadoEntrada | string;
+  estado!: EstadoEntrada;
 
   @Column()
   eventoId!: number;

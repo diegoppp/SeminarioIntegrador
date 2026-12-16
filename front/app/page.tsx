@@ -1,72 +1,50 @@
-'use client'
+"use client";
 
-import { useState } from 'react'
-import { useRouter } from 'next/navigation'
-import { EventCard } from '@/components/EventCard'
-import { useCart } from '@/hooks/useCart'
-import { useEventCatalog } from '@/hooks/useEventCatalog'
-import { usePageUI } from '@/hooks/usePageUI'
-import { useEvent } from '@/hooks/useEvent'
-import { apiErrorMessage, apiFetch } from '@/lib/api'
-import { getSession } from '@/lib/auth'
-import type { TarifaEntrada } from '@/hooks/useEvent'
-import Hero from '@/components/Hero'
-import Benefits from '@/components/ui/Benefits'
-import EventSelected from '@/components/EventSelected'
-import CartSelected from '@/components/CartSelected'
-import Header from '@/components/Header'
-import EventCatalog from '@/components/EventCatalog'
+import { EventCard } from "@/features/events/components/EventCard";
+import { useCart } from "@/features/checkout/hooks/useCart";
+import { useEventCatalog } from "@/features/events/hooks/useEventCatalog";
+import { usePageUI } from "@/features/events/hooks/usePageUI";
+import { useEvent } from "@/features/events/hooks/useEvent";
+import type { TarifaEntrada } from "@/features/events/types/events";
+import { useCheckoutReservation } from "@/features/checkout/hooks/useCheckoutReservation";
+import Hero from "@/features/events/components/Hero";
+import Benefits from "@/features/events/components/Benefits";
+import EventSelected from "@/features/events/components/EventSelected";
+import CartSelected from "@/features/checkout/components/CartSelected";
+import Header from "@/components/ui/Header";
+import EventCatalog from "@/features/events/components/EventCatalog";
 
 export default function Page() {
-  const router = useRouter()
-  const { events, loading, error } = useEvent()
-  const { query, setQuery,tipoEvento, setTipoEvento, filtered, availableTipos } = useEventCatalog(events)
+  const { events, loading, error } = useEvent();
   const {
-    cart, cartOpen, count, total, addToCart, updateQuantity, removeItem, clearCart, openCart, closeCart,
-  } = useCart()
-  const { selected, setSelected, menuOpen, setMenuOpen } = usePageUI()
-  const [checkoutError, setCheckoutError] = useState('')
-  const [checkoutLoading, setCheckoutLoading] = useState(false)
+    query,
+    setQuery,
+    tipoEventoSeleccionado,
+    setTipoEventoSeleccionado,
+    filtered,
+    availableTipos,
+  } = useEventCatalog(events);
+  const {
+    cart,
+    cartOpen,
+    count,
+    total,
+    addToCart,
+    updateQuantity,
+    removeItem,
+    clearCart,
+    openCart,
+    closeCart,
+  } = useCart();
+  const { selected, setSelected, menuOpen, setMenuOpen } = usePageUI();
+  const {
+    error: checkoutError,
+    loading: checkoutLoading,
+    reservar,
+  } = useCheckoutReservation({ cart, clearCart, closeCart });
 
-  if (loading) return <p className="p-10">Cargando eventos...</p>
-  if (error) return <p className="p-10">Error: {error}</p>
-
-  const irAlCheckout = async () => {
-    setCheckoutError('')
-    if (!cart.length) return
-
-    const session = getSession()
-    if (!session.isAuthenticated) {
-      closeCart()
-      router.push('/login')
-      return
-    }
-
-    setCheckoutLoading(true)
-    try {
-      const res = await apiFetch('/venta', {
-        method: 'POST',
-        body: JSON.stringify({
-          items: cart.map(item => ({
-            tarifaEntradaId: item.tarifa.id,
-            cantidad: item.quantity,
-          })),
-        }),
-      })
-      if (!res.ok) {
-        setCheckoutError(await apiErrorMessage(res, 'No se pudo reservar las entradas'))
-        return
-      }
-      const venta = await res.json()
-      clearCart()
-      closeCart()
-      router.push(`/checkout/${venta.id}`)
-    } catch {
-      setCheckoutError('No se pudo conectar con el servidor.')
-    } finally {
-      setCheckoutLoading(false)
-    }
-  }
+  if (loading) return <p className="p-10">Cargando eventos...</p>;
+  if (error) return <p className="p-10">Error: {error}</p>;
 
   return (
     <main className="min-h-screen">
@@ -89,8 +67,8 @@ export default function Page() {
       <EventCatalog
         filtered={filtered}
         availableTipos={availableTipos}
-        tipoEvento={tipoEvento}
-        setTipoEvento={setTipoEvento}
+        tipoEventoSeleccionado={tipoEventoSeleccionado}
+        setTipoEventoSeleccionado={setTipoEventoSeleccionado}
         setSelected={setSelected}
       />
 
@@ -101,8 +79,8 @@ export default function Page() {
           event={selected}
           onClose={() => setSelected(null)}
           onBuy={(tarifa: TarifaEntrada, cantidad: number) => {
-            addToCart(selected, tarifa, cantidad)
-            setSelected(null)
+            addToCart(selected, tarifa, cantidad);
+            setSelected(null);
           }}
         />
       )}
@@ -115,7 +93,7 @@ export default function Page() {
           onClose={closeCart}
           onUpdateQuantity={updateQuantity}
           onRemoveItem={removeItem}
-          onCheckout={irAlCheckout}
+          onCheckout={() => void reservar()}
         />
       )}
 
@@ -125,5 +103,5 @@ export default function Page() {
         </div>
       )}
     </main>
-  )
+  );
 }

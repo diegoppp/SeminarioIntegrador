@@ -11,6 +11,12 @@ export class UbicacionEventoEntity {
   @Column()
   direccion!: string;
 
-  @Column()
-  capacidad!: number;
+  @Column({ type: 'integer', nullable: true })
+  capacidad!: number | null;
+
+  @Column({ type: 'double precision', nullable: true })
+  latitude!: number | null;
+
+  @Column({ type: 'double precision', nullable: true })
+  longitude!: number | null;
 }

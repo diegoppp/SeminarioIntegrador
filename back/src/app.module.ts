@@ -10,12 +10,12 @@ import { EventosModule } from './eventos/eventos.module';
 import { ReservacionesModule } from './reservaciones/reservaciones.module';
 import { PagosModule } from './pagos/pagos.module';
 import { EntriesModule } from './entradas/entries.module';
-import { MetricasModule } from './metricas/metricas.module';
 import { VentasModule } from './venta/venta.module';
 import { SolicitudesModule } from './solicitudes/solicitudes.module';
 import { SectoresModule } from './sectores/sectores.module';
 import { TarifasEntradaModule } from './tarifas-entrada/tarifas-entrada.module';
 import { MercadoPagoModule } from './mercadopago/mercado-pago.module';
+import { UbicacionEventoModule } from './ubicacion-evento/ubicacion-evento.module';
 
 @Module({
   imports: [
@@ -49,12 +49,12 @@ import { MercadoPagoModule } from './mercadopago/mercado-pago.module';
     ReservacionesModule,
     PagosModule,
     EntriesModule,
-    MetricasModule,
     VentasModule,
     SolicitudesModule,
     SectoresModule,
     TarifasEntradaModule,
     MercadoPagoModule,
+    UbicacionEventoModule,
   ],
   controllers: [AppController],
   providers: [AppService],

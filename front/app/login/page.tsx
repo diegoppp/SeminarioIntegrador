@@ -2,10 +2,10 @@
 
 import Link from 'next/link'
 import { ArrowRight, Lock, Mail, Ticket } from 'lucide-react'
-import { useLogin } from '@/hooks/useLogin'
-import InputField from '@/components/InputField'
+import { useLogin } from '@/features/auth/hooks/useLogin'
+import InputField from '@/components/ui/InputField'
 import PasswordVisibilityToggle from '@/components/ui/PasswordVisibilityToggle'
-import AuthShell from '@/components/ui/AuthShell'
+import AuthShell from '@/features/auth/components/AuthShell'
 import Eyebrow from '@/components/ui/Eyebrow'
 import PrimaryAction from '@/components/ui/PrimaryAction'
 

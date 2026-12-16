@@ -71,6 +71,6 @@ export class EventoEntity {
   @OneToMany(() => CambioEstadoEventoEntity, (cambio) => cambio.evento)
   cambiosEstado!: CambioEstadoEventoEntity[];
 
-  @Column({ type: 'varchar', length: 500, nullable: true })
-  imagenUrl!: string | null;
+  @Column({ type: 'varchar', length: 255, nullable: true })
+  imagenArchivo!: string | null;
 }

@@ -5,8 +5,8 @@ import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import { toast } from 'sonner'
 import { Loader2, CheckCircle2, TriangleAlert, House, LogIn, RefreshCw } from 'lucide-react'
-import { useVerifyEmail } from '@/hooks/useVerifyEmail'
-import AuthShell from '@/components/ui/AuthShell'
+import { useVerifyEmail } from '@/features/auth/hooks/useVerifyEmail'
+import AuthShell from '@/features/auth/components/AuthShell'
 import PrimaryAction from '@/components/ui/PrimaryAction'
 
 function VerifyEmailContent() {

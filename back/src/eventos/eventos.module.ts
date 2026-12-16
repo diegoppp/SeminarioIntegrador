@@ -15,6 +15,9 @@ import { CambioEstadoEventoEntity } from './entities/cambio-estado-evento.entity
 import { SectorEntity } from '../sectores/entities/sector.entity';
 import { CambioEstadoEntradaEntity } from '../entradas/entities/cambio-estado-entrada.entity';
 import { AuthModule } from '../auth/auth.module';
+import { TipoEventoSeedRunner } from '../tipo-evento/tipo-evento.seed';
+import { DetalleVenta } from '../venta/entities/detalle-venta.entity';
+import { Venta } from '../venta/entities/venta.entity';
 
 @Module({
   controllers: [EventosController],
@@ -29,10 +32,13 @@ import { AuthModule } from '../auth/auth.module';
       CambioEstadoEventoEntity,
       SectorEntity,
       CambioEstadoEntradaEntity,
+      DetalleVenta,
+      Venta,
     ]),
   ],
   providers: [
     EventosService,
+    TipoEventoSeedRunner,
     { provide: EVENTOS_REPOSITORY, useClass: TypeOrmEventosRepository },
   ],
   exports: [EventosService, EVENTOS_REPOSITORY],

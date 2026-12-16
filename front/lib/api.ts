@@ -6,7 +6,8 @@ export async function apiFetch(path: string, options: RequestInit = {}): Promise
   const token = getToken()
 
   const headers = new Headers(options.headers)
-  if (!headers.has('Content-Type')) {
+  const isFormData = typeof FormData !== 'undefined' && options.body instanceof FormData
+  if (!headers.has('Content-Type') && !isFormData) {
     headers.set('Content-Type', 'application/json')
   }
   if (token) {
@@ -14,6 +15,11 @@ export async function apiFetch(path: string, options: RequestInit = {}): Promise
   }
 
   return fetch(`${API_URL}${path}`, { ...options, headers })
+}
+
+export function getEventImageUrl(imagenArchivo: string | null | undefined): string | null {
+  if (!imagenArchivo) return null
+  return `${API_URL}/uploads/eventos/${encodeURIComponent(imagenArchivo)}`
 }
 
 export async function apiErrorMessage(res: Response, fallback: string): Promise<string> {
