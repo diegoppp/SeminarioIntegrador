@@ -21,6 +21,15 @@ export default function Page() {
     setQuery,
     tipoEventoSeleccionado,
     setTipoEventoSeleccionado,
+    desde,
+    setDesde,
+    hasta,
+    setHasta,
+    precioMin,
+    setPrecioMin,
+    precioMax,
+    setPrecioMax,
+    limpiarFiltros,
     filtered,
     availableTipos,
   } = useEventCatalog(events);
@@ -69,6 +78,15 @@ export default function Page() {
         availableTipos={availableTipos}
         tipoEventoSeleccionado={tipoEventoSeleccionado}
         setTipoEventoSeleccionado={setTipoEventoSeleccionado}
+        desde={desde}
+        setDesde={setDesde}
+        hasta={hasta}
+        setHasta={setHasta}
+        precioMin={precioMin}
+        setPrecioMin={setPrecioMin}
+        precioMax={precioMax}
+        setPrecioMax={setPrecioMax}
+        limpiarFiltros={limpiarFiltros}
         setSelected={setSelected}
       />
 
