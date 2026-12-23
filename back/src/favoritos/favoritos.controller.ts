@@ -11,6 +11,7 @@ import {
 import type { Request } from 'express';
 import { JwtAuthGuard } from '../common/guards/jwt-auth.guard';
 import { FavoritosService } from './favoritos.service';
+import { RecomendacionesService } from './recomendaciones.service';
 
 type UsuarioAutenticado = { user: { id: string } };
 
@@ -19,11 +20,19 @@ type UsuarioAutenticado = { user: { id: string } };
 @Controller('favoritos')
 @UseGuards(JwtAuthGuard)
 export class FavoritosController {
-  constructor(private readonly favoritosService: FavoritosService) {}
+  constructor(
+    private readonly favoritosService: FavoritosService,
+    private readonly recomendacionesService: RecomendacionesService,
+  ) {}
 
   @Get()
   listar(@Req() req: Request & UsuarioAutenticado) {
     return this.favoritosService.listar(req.user.id);
+  }
+
+  @Get('recomendaciones')
+  recomendar(@Req() req: Request & UsuarioAutenticado) {
+    return this.recomendacionesService.recomendar(req.user.id);
   }
 
   @Post(':eventoId')

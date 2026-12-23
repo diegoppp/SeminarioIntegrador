@@ -5,6 +5,7 @@ import { EventosModule } from '../eventos/eventos.module';
 import { FavoritoEntity } from './entities/favorito.entity';
 import { FavoritosController } from './favoritos.controller';
 import { FavoritosService } from './favoritos.service';
+import { RecomendacionesService } from './recomendaciones.service';
 
 @Module({
   imports: [
@@ -13,6 +14,6 @@ import { FavoritosService } from './favoritos.service';
     TypeOrmModule.forFeature([FavoritoEntity]),
   ],
   controllers: [FavoritosController],
-  providers: [FavoritosService],
+  providers: [FavoritosService, RecomendacionesService],
 })
 export class FavoritosModule {}
