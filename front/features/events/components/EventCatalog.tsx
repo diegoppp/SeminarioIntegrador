@@ -20,6 +20,8 @@ interface EventCatalogProps {
   setPrecioMax: (valor: string) => void;
   limpiarFiltros: () => void;
   setSelected: (event: ReturnType<typeof mapEventoToCard>) => void;
+  esFavorito: (eventoId: number) => boolean;
+  onToggleFavorito: (event: Evento) => void;
 }
 
 export default function EventCatalog({
@@ -37,6 +39,8 @@ export default function EventCatalog({
   setPrecioMax,
   limpiarFiltros,
   setSelected,
+  esFavorito,
+  onToggleFavorito,
 }: EventCatalogProps) {
   const hayFiltros = Boolean(desde || hasta || precioMin || precioMax);
   const estiloCampo =
@@ -147,6 +151,8 @@ export default function EventCatalog({
               key={event.id}
               event={event}
               onSelect={() => setSelected(mapEventoToCard(event))}
+              esFavorito={esFavorito(event.id)}
+              onToggleFavorito={() => onToggleFavorito(event)}
             />
           ))}
         </div>

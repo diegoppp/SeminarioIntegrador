@@ -4,8 +4,16 @@ import Eyebrow from '@/components/ui/Eyebrow'
 import { getEventImageUrl } from '@/lib/api'
 import type { Evento } from '@/features/events/types/events'
 import { getMinPrice } from '@/features/events/utils'
+import FavoriteButton from '@/features/favorites/components/FavoriteButton'
 
-export function EventCard({ event, onSelect }: { event: Evento, onSelect: () => void }) {
+interface EventCardProps {
+  event: Evento
+  onSelect: () => void
+  esFavorito: boolean
+  onToggleFavorito: () => void
+}
+
+export function EventCard({ event, onSelect, esFavorito, onToggleFavorito }: EventCardProps) {
   const image = getEventImageUrl(event.imagenArchivo)
   const day = formatDay(event.fechaHoraInicio)
   const month = formatMonth(event.fechaHoraInicio)
@@ -15,7 +23,10 @@ export function EventCard({ event, onSelect }: { event: Evento, onSelect: () => 
   const price = getMinPrice(event)
   const hasTarifas = (event.tarifasEntrada && event.tarifasEntrada.length > 0) || (event.entradas && event.entradas.length > 0)
 
-  return <article className="group">
+  return <article className="group relative">
+    <div className="absolute right-3.25 top-3.25 z-1">
+      <FavoriteButton nombreEvento={event.nombre} activo={esFavorito} onToggle={onToggleFavorito} />
+    </div>
     <div className="relative block h-52 w-full overflow-hidden rounded-md bg-[#ddd] max-[800px]:h-55" onClick={onSelect} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') onSelect() }} role="button" tabIndex={0} aria-label={`Ver ${event.nombre}`}>
       {image ? (
         <img className="h-full w-full object-cover transition-transform duration-350 group-hover:scale-[1.04]" src={image} alt={event.nombre} />
