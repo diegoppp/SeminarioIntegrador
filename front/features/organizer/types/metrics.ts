@@ -8,10 +8,16 @@ export interface EventoMetrica {
   ingresosBrutos: number;
 }
 
+export interface VentasDelDia {
+  fecha: string; // formato "2026-12-23"
+  entradasVendidas: number;
+}
+
 export interface MetricasOrganizador {
   totalEventos: number;
   entradasVendidas: number;
   entradasUsadas: number;
   ingresosBrutos: number;
   eventos: EventoMetrica[];
+  ventasPorDia: VentasDelDia[];
 }
