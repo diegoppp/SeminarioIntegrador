@@ -17,6 +17,7 @@ import { TarifasEntradaModule } from './tarifas-entrada/tarifas-entrada.module';
 import { MercadoPagoModule } from './mercadopago/mercado-pago.module';
 import { UbicacionEventoModule } from './ubicacion-evento/ubicacion-evento.module';
 import { FavoritosModule } from './favoritos/favoritos.module';
+import { ResenasModule } from './resenas/resenas.module';
 
 @Module({
   imports: [
@@ -57,6 +58,7 @@ import { FavoritosModule } from './favoritos/favoritos.module';
     MercadoPagoModule,
     UbicacionEventoModule,
     FavoritosModule,
+    ResenasModule,
   ],
   controllers: [AppController],
   providers: [AppService],

@@ -6,11 +6,14 @@ import PageLayout from "@/components/ui/PageLayout";
 import Eyebrow from "@/components/ui/Eyebrow";
 import PurchaseCard from "@/features/checkout/components/PurchaseCard";
 import { useMyPurchases } from "@/features/checkout/hooks/useMyPurchases";
+import MyReviews from "@/features/reviews/components/MyReviews";
+import { useMyReviews } from "@/features/reviews/hooks/useMyReviews";
 import { useRequireAuth } from "@/features/auth/hooks/useRequireAuth";
 
 export default function MisEntradasPage() {
   const authorized = useRequireAuth();
   const { ventas, loading, error } = useMyPurchases(authorized);
+  const resenas = useMyReviews(authorized);
 
   return (
     <PageLayout width="wide">
@@ -41,6 +44,11 @@ export default function MisEntradasPage() {
           ))}
         </div>
       )}
+
+      {resenas.error && (
+        <p className="mt-8 text-sm text-red-400">{resenas.error}</p>
+      )}
+      <MyReviews eventos={resenas.eventos} onPublicar={resenas.publicar} />
     </PageLayout>
   );
 }

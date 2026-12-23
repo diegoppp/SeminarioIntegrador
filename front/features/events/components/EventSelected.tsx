@@ -20,6 +20,7 @@ import PrimaryAction from "@/components/ui/PrimaryAction";
 import { formatPrice } from "@/lib/utils";
 import LocationMap from "@/features/events/components/LocationMap";
 import { getEventImageUrl } from "@/lib/api";
+import OrganizerReviews from "@/features/reviews/components/OrganizerReviews";
 
 interface EventSelectedProps {
   event: Evento;
@@ -118,6 +119,8 @@ export default function EventSelected({
               longitude={event.ubicacionEvento.longitude}
             />
           )}
+
+          <OrganizerReviews eventoId={event.id} />
 
           <div className="mt-4.75 rounded-md bg-[#1f1f1f] p-4.25">
             <div className="flex justify-between text-xs">
