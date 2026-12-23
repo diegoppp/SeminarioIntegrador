@@ -1,5 +1,6 @@
 "use client";
 
+import ExportMetricsButton from "@/features/organizer/components/ExportMetricsButton";
 import OrganizerEventMetrics from "@/features/organizer/components/OrganizerEventMetrics";
 import OrganizerMetricSummary from "@/features/organizer/components/OrganizerMetricSummary";
 import RevenueByEventChart from "@/features/organizer/components/RevenueByEventChart";
@@ -14,11 +15,14 @@ export default function MetricasOrganizadorPage() {
 
   return (
     <PageLayout width="wide">
-      <div className="mb-8">
-        <h1 className="font-serif text-4xl tracking-tight">Métricas</h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Resumen de tus eventos y entradas vendidas.
-        </p>
+      <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h1 className="font-serif text-4xl tracking-tight">Métricas</h1>
+          <p className="mt-2 text-sm text-muted-foreground">
+            Resumen de tus eventos y entradas vendidas.
+          </p>
+        </div>
+        {metricas && <ExportMetricsButton metricas={metricas} />}
       </div>
 
       {error && (
