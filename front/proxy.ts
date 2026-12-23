@@ -16,6 +16,8 @@ const PUBLIC_UNVERIFIED = new Set([
   '/register',
   '/verify-email',
   '/verify-pending',
+  '/forgot-password',
+  '/reset-password',
 ])
 
 export function proxy(req: NextRequest) {

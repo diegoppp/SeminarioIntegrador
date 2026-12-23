@@ -47,6 +47,8 @@ export default function LoginPage() {
             autoComplete="current-password"
           />
 
+          <p className="mb-4.5 text-right text-xs"><Link href="/forgot-password" className="font-bold text-primary no-underline">¿Olvidaste tu contraseña?</Link></p>
+
           {error && <p className="mb-3.5 text-xs text-[#d96b5f]">{error}</p>}
 
           <PrimaryAction className="mt-1 flex w-full items-center justify-center gap-2 rounded-[7px] py-3.5 disabled:cursor-default disabled:opacity-60" disabled={loading}>
