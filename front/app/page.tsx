@@ -13,7 +13,9 @@ import EventSelected from "@/features/events/components/EventSelected";
 import CartSelected from "@/features/checkout/components/CartSelected";
 import Header from "@/components/ui/Header";
 import EventCatalog from "@/features/events/components/EventCatalog";
+import RecommendedEvents from "@/features/favorites/components/RecommendedEvents";
 import { useFavorites } from "@/features/favorites/hooks/useFavorites";
+import { useRecommendations } from "@/features/favorites/hooks/useRecommendations";
 
 export default function Page() {
   const { events, loading, error } = useEvent();
@@ -46,7 +48,14 @@ export default function Page() {
     openCart,
     closeCart,
   } = useCart();
-  const { esFavorito, toggleFavorito, limpiarFavoritos } = useFavorites();
+  const {
+    favoritos,
+    loading: favoritosLoading,
+    esFavorito,
+    toggleFavorito,
+    limpiarFavoritos,
+  } = useFavorites();
+  const recomendaciones = useRecommendations(favoritos, favoritosLoading);
   const { selected, setSelected, menuOpen, setMenuOpen } = usePageUI();
   const {
     error: checkoutError,
@@ -75,6 +84,16 @@ export default function Page() {
       )}
 
       <Hero query={query} setQuery={setQuery} />
+
+      {/* Mientras busca, los resultados van primero */}
+      {!query.trim() && recomendaciones && (
+        <RecommendedEvents
+          recomendaciones={recomendaciones}
+          setSelected={setSelected}
+          esFavorito={esFavorito}
+          onToggleFavorito={(event) => void toggleFavorito(event)}
+        />
+      )}
 
       <EventCatalog
         filtered={filtered}
