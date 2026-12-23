@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import {
   BarChart3,
+  Heart,
   LayoutDashboard,
   LogIn,
   LogOut,
@@ -26,6 +27,7 @@ interface HeaderProps {
   openCart?: () => void;
   setMenuOpen?: (open: boolean) => void;
   showCart?: boolean;
+  onLogout?: () => void;
 }
 
 export default function Header({
@@ -34,6 +36,7 @@ export default function Header({
   openCart,
   setMenuOpen: controlledSetMenuOpen,
   showCart = false,
+  onLogout,
 }: HeaderProps) {
   const router = useRouter();
   const [session, setSession] = useState({
@@ -63,6 +66,7 @@ export default function Header({
 
   const cerrarSesion = () => {
     clearToken();
+    onLogout?.();
     setSession({ isAuthenticated: false, isAdmin: false, role: "" });
     setMenuOpen(false);
     router.replace("/");
@@ -145,7 +149,18 @@ export default function Header({
         )}
       </nav>
 
-      <div className="flex items-center gap-5.75">
+      <div className="ml-5 flex shrink-0 items-center gap-5.75">
+        {session.isAuthenticated && (
+          <Link
+            href="/mis-favoritos"
+            className="text-foreground hover:text-primary"
+            aria-label="Mis favoritos"
+            title="Mis favoritos"
+          >
+            <Heart size={19} />
+          </Link>
+        )}
+
         {showCart && (
           <button
             className="relative border-0 bg-transparent text-foreground"

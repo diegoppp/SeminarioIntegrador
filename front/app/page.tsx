@@ -13,6 +13,7 @@ import EventSelected from "@/features/events/components/EventSelected";
 import CartSelected from "@/features/checkout/components/CartSelected";
 import Header from "@/components/ui/Header";
 import EventCatalog from "@/features/events/components/EventCatalog";
+import { useFavorites } from "@/features/favorites/hooks/useFavorites";
 
 export default function Page() {
   const { events, loading, error } = useEvent();
@@ -45,6 +46,7 @@ export default function Page() {
     openCart,
     closeCart,
   } = useCart();
+  const { esFavorito, toggleFavorito, limpiarFavoritos } = useFavorites();
   const { selected, setSelected, menuOpen, setMenuOpen } = usePageUI();
   const {
     error: checkoutError,
@@ -63,6 +65,7 @@ export default function Page() {
         openCart={openCart}
         setMenuOpen={setMenuOpen}
         showCart
+        onLogout={limpiarFavoritos}
       />
 
       {checkoutError && (
@@ -88,6 +91,8 @@ export default function Page() {
         setPrecioMax={setPrecioMax}
         limpiarFiltros={limpiarFiltros}
         setSelected={setSelected}
+        esFavorito={esFavorito}
+        onToggleFavorito={(event) => void toggleFavorito(event)}
       />
 
       <Benefits />
