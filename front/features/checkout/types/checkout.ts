@@ -1,4 +1,4 @@
-import type { TarifaEntrada } from '@/features/events/types/events'
+import type { Evento, TarifaEntrada } from '@/features/events/types/events'
 
 export type EstadoVenta = 'PENDIENTE_PAGO' | 'PAGADA' | 'CANCELADA'
 export type EstadoEntrada = 'DISPONIBLE' | 'RESERVADA' | 'VENDIDA' | 'ANULADA' | 'USADA'
@@ -17,6 +17,7 @@ export interface DetalleVentaResponse {
   precioUnitario: number | string
   subtotal: number | string
   eventoId?: number | null
+  evento?: Evento | null
   sectorId?: number | null
   tarifaEntradaId?: number | null
   tarifaEntrada?: TarifaEntrada | null

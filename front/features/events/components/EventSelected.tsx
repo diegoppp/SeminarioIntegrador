@@ -18,6 +18,7 @@ import Overlay from "@/components/ui/Overlay";
 import Eyebrow from "@/components/ui/Eyebrow";
 import PrimaryAction from "@/components/ui/PrimaryAction";
 import { formatPrice } from "@/lib/utils";
+import AddToCalendarButton from "@/features/events/components/AddToCalendarButton";
 import LocationMap from "@/features/events/components/LocationMap";
 import { getEventImageUrl } from "@/lib/api";
 import OrganizerReviews from "@/features/reviews/components/OrganizerReviews";
@@ -110,6 +111,8 @@ export default function EventSelected({
               </small>
             </span>
           </div>
+
+          <AddToCalendarButton evento={event} className="mt-4" />
 
           {event.ubicacionEvento && (
             <LocationMap

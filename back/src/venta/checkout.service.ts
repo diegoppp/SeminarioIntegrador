@@ -745,7 +745,11 @@ export class CheckoutService {
       where: { usuario: { id: usuarioId } },
       relations: {
         cobro: true,
-        detalleVenta: { entradas: true, tarifaEntrada: { sector: true } },
+        detalleVenta: {
+          entradas: true,
+          evento: { ubicacionEvento: true },
+          tarifaEntrada: { sector: true },
+        },
       },
       order: { fechaVenta: 'DESC' },
     });
