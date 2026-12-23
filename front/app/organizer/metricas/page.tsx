@@ -2,6 +2,8 @@
 
 import OrganizerEventMetrics from "@/features/organizer/components/OrganizerEventMetrics";
 import OrganizerMetricSummary from "@/features/organizer/components/OrganizerMetricSummary";
+import RevenueByEventChart from "@/features/organizer/components/RevenueByEventChart";
+import SalesByDayChart from "@/features/organizer/components/SalesByDayChart";
 import PageLayout from "@/components/ui/PageLayout";
 import { useOrganizerMetrics } from "@/features/organizer/hooks/useOrganizerMetrics";
 import { useRequireAuth } from "@/features/auth/hooks/useRequireAuth";
@@ -31,6 +33,10 @@ export default function MetricasOrganizadorPage() {
         metricas && (
           <>
             <OrganizerMetricSummary metricas={metricas} />
+            <div className="mb-8 grid gap-4 lg:grid-cols-2">
+              <SalesByDayChart ventasPorDia={metricas.ventasPorDia} />
+              <RevenueByEventChart eventos={metricas.eventos} />
+            </div>
             <OrganizerEventMetrics eventos={metricas.eventos} />
           </>
         )
@@ -38,3 +44,4 @@ export default function MetricasOrganizadorPage() {
     </PageLayout>
   );
 }
+

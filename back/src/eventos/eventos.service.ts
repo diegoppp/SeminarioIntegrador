@@ -25,6 +25,10 @@ import { randomUUID } from 'node:crypto';
 import { DetalleVenta } from '../venta/entities/detalle-venta.entity';
 import { EstadoVenta } from '../venta/enums/estado-venta.enum';
 
+// fechaVenta se guarda en hora UTC. La pasamos a hora argentina antes de sacar
+// el día; si no, una venta de las 22 hs contaría para el día siguiente.
+const DIA_DE_VENTA = `TO_CHAR(venta.fechaVenta AT TIME ZONE 'UTC' AT TIME ZONE 'America/Argentina/Buenos_Aires', 'YYYY-MM-DD')`;
+
 @Injectable()
 export class EventosService {
   private readonly logger = new Logger(EventosService.name);
@@ -73,7 +77,7 @@ export class EventosService {
   }
 
   async calcularMetricas(organizadorId: string) {
-    const [eventos, ventasPorEvento, entradasUsadasPorEvento] =
+    const [eventos, ventasPorEvento, entradasUsadasPorEvento, filasPorDia] =
       await Promise.all([
         this.eventosRepository.findByOrganizer(organizadorId),
         this.detalleVentaRepo
@@ -107,6 +111,20 @@ export class EventosService {
           .getRawMany<{
             eventoId: number;
             entradasUsadas: string;
+          }>(),
+        // Entradas vendidas agrupadas por día, para el gráfico de Métricas.
+        this.detalleVentaRepo
+          .createQueryBuilder('detalle')
+          .innerJoin('detalle.evento', 'evento')
+          .innerJoin('detalle.venta', 'venta')
+          .select(DIA_DE_VENTA, 'fecha')
+          .addSelect('SUM(detalle.cantidad)', 'entradasVendidas')
+          .where('evento.organizadorId = :organizadorId', { organizadorId })
+          .andWhere('venta.estado = :estado', { estado: EstadoVenta.PAGADA })
+          .groupBy(DIA_DE_VENTA)
+          .getRawMany<{
+            fecha: string;
+            entradasVendidas: string;
           }>(),
       ]);
 
@@ -150,6 +168,10 @@ export class EventosService {
         0,
       ),
       eventos: eventosConMetricas,
+      ventasPorDia: filasPorDia.map((fila) => ({
+        fecha: fila.fecha,
+        entradasVendidas: Number(fila.entradasVendidas),
+      })),
     };
   }
 
