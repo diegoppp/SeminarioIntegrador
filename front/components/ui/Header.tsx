@@ -13,6 +13,7 @@ import {
   Shield,
   ShoppingBag,
   Ticket,
+  User,
 } from "lucide-react";
 
 import BrandLogo from "@/components/ui/BrandLogo";
@@ -104,6 +105,12 @@ export default function Header({
           <NavLink href="/mis-entradas">
             <Ticket size={16} />
             Mis entradas
+          </NavLink>
+        )}
+        {session.isAuthenticated && (
+          <NavLink href="/perfil">
+            <User size={16} />
+            Mi perfil
           </NavLink>
         )}
         {session.isAuthenticated && !puedeOrganizar && (
